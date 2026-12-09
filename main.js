@@ -1,0 +1,42 @@
+/* =====================================================================
+   main.js  ->  Crea las FLORECITAS ANIMADAS de la página de Lady Glam
+   Al abrir la página, fabrica varias flores con tamaño, posición y
+   velocidad al azar, y las mete en la capa <div id="flores"> del HTML.
+   Se conecta con index.html mediante la etiqueta <script src="js/main.js">.
+   ===================================================================== */
+
+// Colores de los pétalos (los del logo)
+var COLORES = ['#e89bc4', '#d2b5d4', '#b8dfde', '#f8d4e2'];
+
+// Devuelve un número al azar entre "min" y "max"
+function azar(min, max) { return Math.random() * (max - min) + min; }
+
+// Dibuja una flor: 5 pétalos (óvalos girados cada 72°) y un centro amarillo
+function dibujarFlor(color) {
+  var petalos = '';
+  for (var grados = 0; grados < 360; grados += 72) {
+    petalos += '<ellipse cx="50" cy="26" rx="14" ry="24" transform="rotate(' + grados + ' 50 50)"/>';
+  }
+  return '<svg viewBox="0 0 100 100"><g fill="' + color + '">' + petalos +
+         '</g><circle cx="50" cy="50" r="10" fill="#fff3b8"/></svg>';
+}
+
+// Crea las flores: menos en celular para que no se sature la pantalla
+var capa = document.getElementById('flores');
+var cantidad = window.innerWidth < 700 ? 10 : 18;
+
+for (var i = 0; i < cantidad; i++) {
+  var flor = document.createElement('div');
+  flor.className = 'flor';
+  flor.innerHTML = dibujarFlor(COLORES[i % COLORES.length]);
+
+  // Valores al azar que usa el CSS (var(--x), var(--size), etc.)
+  flor.style.setProperty('--x',      azar(0, 95) + '%');          // posición horizontal
+  flor.style.setProperty('--size',   azar(18, 44) + 'px');        // tamaño
+  flor.style.setProperty('--dur',    azar(12, 22) + 's');         // cuánto tarda en subir
+  flor.style.setProperty('--delay',  azar(-20, 0) + 's');         // desfase (negativo = ya van subiendo al abrir)
+  flor.style.setProperty('--giro',   azar(8, 16) + 's');          // velocidad de giro
+  flor.style.setProperty('--vaiven', azar(-60, 60) + 'px');       // cuánto se balancea de lado
+
+  capa.appendChild(flor);
+}

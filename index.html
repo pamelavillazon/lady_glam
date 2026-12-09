@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<!--
+  =====================================================================
+  PÁGINA DE PRESENTACIÓN: LADY GLAM
+  Tiene 3 partes, cada una en su archivo:
+    1) index.html     -> el contenido (textos, fotos, menú)
+    2) estilos.css -> el diseño y las animaciones
+    3) main.js      -> crea las florecitas que flotan
+  Las líneas entre  <!-- -->  y  /* */  son comentarios: el navegador
+  las ignora, solo sirven para que tú entiendas el código.
+  =====================================================================
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <!-- Hace que la página se vea bien en celular -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Título que aparece en la pestaña del navegador -->
+  <title>Lady Glam | El glamour en ti</title>
+
+  <!-- Diseño: se carga desde estilos.css -->
+  <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+  <!-- Capa donde el JavaScript pone las florecitas (vacía al inicio) -->
+  <div class="flores" id="flores" aria-hidden="true"></div>
+
+  <!-- ================= MENÚ ================= -->
+  <!-- El logo se toma de la carpeta logo.png -->
+  <header>
+    <img src="logo.png" alt="Lady Glam">
+    <nav>
+      <!-- Cada enlace lleva a la sección con ese id (#inicio, #productos...) -->
+      <a href="#inicio">Inicio</a>
+      <a href="#productos">Productos</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <!-- ================= PORTADA ================= -->
+  <div class="portada" id="inicio">
+    <div>
+      <h1>El glamour en ti</h1>
+      <p>Calzados y accesorios de cuero exclusivos, con diseños personalizados a pedido.</p>
+    </div>
+  </div>
+
+  <!-- ================= PRODUCTOS =================
+       Para agregar otro: copia un bloque <div class="producto"> completo,
+       pégalo debajo y cambia la foto (src) y el nombre. -->
+  <section id="productos">
+    <h2>Nuestros productos</h2>
+    <div class="productos">
+      <div class="producto">
+        <img src="zapato1.jpg" alt="Botas de cuero">
+        <h3>Botas de cuero</h3>
+      </div>
+      <div class="producto">
+        <img src="zapato2.jpg" alt="Botines con taco">
+        <h3>Botines</h3>
+      </div>
+      <div class="producto">
+        <img src="zapato3.jpg" alt="Accesorios de cuero">
+        <h3>Accesorios</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= NOSOTROS ================= -->
+  <section id="nosotros">
+    <h2>Quiénes somos</h2>
+    <div class="nosotros">
+      <div class="caja">
+        <h3>Misión</h3>
+        <p>Diseñar, producir y comercializar calzados y accesorios de moda con calidad, innovación y estilo, satisfaciendo plenamente las necesidades de nuestros clientes.</p>
+      </div>
+      <div class="caja">
+        <h3>Visión</h3>
+        <p>Consolidarnos como la marca de referencia en productos de cuero, diversificando líneas y expandiendo mercados a nivel nacional e internacional, con diseños de identidad propia y calidad de exportación para toda la familia.</p>
+      </div>
+    </div>
+    <ul class="ventajas">
+      <li>Modelos exclusivos y personalizados a pedido.</li>
+      <li>Gama de colores y combinación de materiales.</li>
+      <li>Comodidad y glamour en cada par.</li>
+    </ul>
+  </section>
+
+  <!-- ================= CONTACTO =================
+       Cambia estos datos por los reales. -->
+  <section class="contacto" id="contacto">
+    <h2>Contacto</h2>
+    <p><strong>Teléfono:</strong> +591 70000000</p>
+    <p><strong>Dirección:</strong> Calle Ejemplo #123, Tu ciudad</p>
+    <p><strong>Horario:</strong> Lunes a sábado, 9:00 a 19:00</p>
+    <p><strong>Redes:</strong>
+      <a href="https://facebook.com/">Facebook</a> ·
+      <a href="https://instagram.com/">Instagram</a> ·
+      <a href="https://tiktok.com/">TikTok</a>
+    </p>
+  </section>
+
+  <footer>© 2026 Lady Glam. Todos los derechos reservados.</footer>
+
+  <!-- JavaScript: crea las florecitas (código en main.js).
+       Va al final para que el HTML ya exista cuando se ejecute. -->
+  <script src="main.js"></script>
+
+</body>
+</html>
