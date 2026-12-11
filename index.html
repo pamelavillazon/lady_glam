@@ -1,38 +1,21 @@
 <!DOCTYPE html>
-<!--
-  =====================================================================
-  PÁGINA DE PRESENTACIÓN: LADY GLAM
-  Tiene 3 partes, cada una en su archivo:
-    1) index.html     -> el contenido (textos, fotos, menú)
-    2) estilos.css -> el diseño y las animaciones
-    3) main.js      -> crea las florecitas que flotan
-  Los comentarios (como este) los ignora el navegador: solo sirven
-  para que tú entiendas el código.
-  =====================================================================
--->
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <!-- Hace que la página se vea bien en celular -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Título que aparece en la pestaña del navegador -->
   <title>Lady Glam | El glamour en ti</title>
-
-  <!-- Diseño: se carga desde estilos.css -->
-  <link rel="stylesheet" href="estilos.css?v=5">
+  <meta name="description" content="Lady Glam: calzados y accesorios de cuero exclusivos en La Paz, Bolivia.">
+  <link rel="stylesheet" href="estilos.css?v=7">
 </head>
 
 <body>
 
-  <!-- Capa donde el JavaScript pone las florecitas (vacía al inicio) -->
+  <!-- Capa de partículas decorativas (main.js) -->
   <div class="flores" id="flores" aria-hidden="true"></div>
 
-  <!-- ================= MENÚ ================= -->
   <header>
-    <!-- El logo está en su propio archivo: logo.png -->
     <img src="logo.png" alt="Lady Glam, el glamour en ti">
     <nav>
-      <!-- Cada enlace lleva a la sección con ese id (#inicio, #productos...) -->
       <a href="#inicio">Inicio</a>
       <a href="#categorias">Categorías</a>
       <a href="#nosotros">Nosotros</a>
@@ -40,92 +23,23 @@
     </nav>
   </header>
 
-  <!-- ================= PORTADA ================= -->
+  <!-- Hero: tira de película renderizada desde PRODUCTOS -->
   <div class="portada" id="inicio">
     <div class="texto">
       <h1>El glamour en ti</h1>
       <p>Calzados y accesorios de cuero exclusivos, con diseños personalizados a pedido.</p>
     </div>
-
-    <!-- TIRA DE PELÍCULA: las fotos pasan solas de derecha a izquierda.
-         Sube tus fotos como pelicula1.jpg, pelicula2.jpg, etc. Para agregar más,
-         copia una línea <img>. El JavaScript repite las fotos para que no haya huecos. -->
     <div class="pelicula">
-      <div class="tira" id="tira">
-        <img src="pelicula1.jpg" alt="Botín blanco con suela rosada">
-        <img src="pelicula2.jpg" alt="Zapato escolar negro con lazo">
-        <img src="pelicula3.jpg" alt="Bota negra alta con taco">
-        <img src="pelicula4.jpg" alt="Zapato beige de taco con encaje floral">
-        <img src="botas2.jpg" alt="Botín burdeos brillante">
-        <img src="pelicula6.jpg" alt="Botín negro con hebilla dorada">
-        <img src="pelicula7.jpg" alt="Zapato negro de charol con lazo">
-        <img src="botas3.jpg" alt="Botín burdeos con hebilla">
-        <img src="elegante2.jpg" alt="Zapato azul marino de taco">
-        <img src="confort1.jpg" alt="Mocasín burdeos con cadena">
-        <img src="confort2.jpg" alt="Botín celeste sin cordones">
-        <img src="confort3.jpg" alt="Zapato rosado sin cordones">
-        <img src="confort4.jpg" alt="Mocasín de jean con cadena dorada">
-      </div>
+      <div class="tira" id="tira"></div>
     </div>
   </div>
 
-  <!-- ================= CATEGORÍAS =================
-       Por ahora van sin foto para no repetir imágenes de la tira.
-       Para poner una foto: agrega  <img src="casual.jpg" alt="Casual">
-       justo después de  <div class="producto">  -->
+  <!-- Catálogo por línea, renderizado desde LINEAS y PRODUCTOS -->
   <section id="categorias">
     <h2>Categorías</h2>
-    <!-- Cada categoría muestra sus zapatos. Al hacer clic en una foto se abre detalle.html con su descripción
-         (el texto va en data-desc="..."; cámbialo cuando quieras). Para agregar un zapato, copia una línea <img>
-         dentro de su bloque "fotos". Las líneas sin fotos muestran "Muy pronto nuevos modelos". -->
-    <div class="categorias">
-      <div class="categoria">
-        <h3>Elegante</h3>
-        <p>Tacones, stilettos, zapatos de vestir y plataformas.</p>
-        <div class="fotos">
-          <img src="elegante2.jpg" alt="Zapato azul marino de taco" data-desc="Zapato de taco alto azul marino con acabado tipo gamuza, talón de charol y punta fina. Ideal para eventos y oficina.">
-          <img src="pelicula4.jpg" alt="Zapato beige de taco con encaje floral" data-desc="Zapato beige de taco con encaje floral y punta redonda. Delicado y femenino para ocasiones especiales.">
-        </div>
-      </div>
-      <div class="categoria">
-        <h3>Casual</h3>
-        <p>Ballerinas, mocasines, flats y zapatos de uso diario.</p>
-        <div class="fotos">
-          <img src="pelicula2.jpg" alt="Zapato negro con lazo" data-desc="Zapato negro plano con correa y lazo, y plantilla a cuadros. Cómodo para el uso diario.">
-          <img src="pelicula7.jpg" alt="Zapato negro de charol con lazo" data-desc="Zapato negro de charol con lazo y suela gruesa dentada. Moderno y con mucho estilo.">
-        </div>
-      </div>
-      <div class="categoria">
-        <h3>Urbana y Deportiva</h3>
-        <p>Zapatillas, sneakers y calzados modernos.</p>
-        <!-- Aún sin fotos: cuando lleguen, reemplaza la línea "pronto" por un bloque <div class="fotos"> -->
-        <p class="pronto">Muy pronto nuevos modelos.</p>
-      </div>
-      <div class="categoria">
-        <h3>Botas y Botines</h3>
-        <p>Botas largas, botines, borcegos y diseños de temporada.</p>
-        <div class="fotos">
-          <img src="pelicula3.jpg" alt="Bota negra alta con taco" data-desc="Bota negra de caña alta con taco y detalle de cordones a un costado. Elegante para el invierno.">
-          <img src="botas3.jpg" alt="Botín burdeos con hebilla" data-desc="Botín burdeos con cordones, hebilla dorada y suela gruesa. Resistente y de temporada.">
-          <img src="pelicula6.jpg" alt="Botín negro con hebilla dorada" data-desc="Botín negro al tobillo con hebilla dorada, trenza decorativa y forro de leopardo.">
-          <img src="botas2.jpg" alt="Botín burdeos brillante" data-desc="Botín burdeos de charol brillante, con cordones beige, corazón de brillos y suela gruesa.">
-          <img src="pelicula1.jpg" alt="Botín blanco con suela rosada" data-desc="Botín blanco con brillos, cordones rosados, hebilla lateral y suela gruesa rosada.">
-        </div>
-      </div>
-      <div class="categoria">
-        <h3>Confort</h3>
-        <p>Calzados ergonómicos, cómodos y anatómicos.</p>
-        <div class="fotos">
-          <img src="confort1.jpg" alt="Mocasín burdeos con cadena" data-desc="Mocasín burdeos de gamuza con cadena negra decorativa y plataforma gruesa. Cómodo para todo el día.">
-          <img src="confort2.jpg" alt="Botín celeste sin cordones" data-desc="Botín celeste con elásticos a los lados, talón con diseño geométrico y suela blanca liviana.">
-          <img src="confort3.jpg" alt="Zapato rosado sin cordones" data-desc="Zapato rosado fácil de poner, con elástico lateral y plataforma tejida acolchada.">
-          <img src="confort4.jpg" alt="Mocasín de jean con cadena dorada" data-desc="Mocasín de jean azul con franja blanca, cadena dorada con brillos y plataforma tejida.">
-        </div>
-      </div>
-    </div>
+    <div class="categorias" id="categorias-lista"></div>
   </section>
 
-  <!-- ================= NOSOTROS ================= -->
   <section id="nosotros">
     <h2>Quiénes somos</h2>
     <div class="nosotros">
@@ -140,14 +54,12 @@
     </div>
   </section>
 
-  <!-- ================= CONTACTO =================
-       Cambia estos datos por los reales. -->
   <section class="contacto" id="contacto">
     <h2>Contacto</h2>
     <p><strong>Gerente General:</strong> Lic. Carla Miranda Carrillo</p>
     <p><strong>Dirección:</strong> La Paz, Sucursal Av. Tumusla 524, "La Gran Feria del Calzado", Stand N° 10</p>
     <p><strong>Teléfono:</strong> <a href="tel:+59177594342">(+591) 77594342</a></p>
-    <p><strong>Horario:</strong> Lunes a sábado, de 9:00 a 20:00</p>
+    <p><strong>Horario:</strong> Lunes a viernes, de 8:00 a 20:30. Sábados, de 9:00 a 21:00</p>
     <p><strong>Redes:</strong>
       <a href="https://facebook.com/">Facebook</a> ·
       <a href="https://instagram.com/">Instagram</a> ·
@@ -157,9 +69,9 @@
 
   <footer>© 2026 Lady Glam. Todos los derechos reservados.</footer>
 
-  <!-- JavaScript: crea las florecitas (código en main.js).
-       Va al final para que el HTML ya exista cuando se ejecute. -->
-  <script src="main.js?v=5"></script>
+  <!-- Datos primero, luego la lógica que los usa -->
+  <script src="productos.js?v=7"></script>
+  <script src="main.js?v=7"></script>
 
 </body>
 </html>

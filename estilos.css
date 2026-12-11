@@ -1,58 +1,44 @@
-/* =====================================================================
-   estilos.css  ->  DISEÑO de la página de Lady Glam
-   Aquí están los colores, tamaños, la cuadrícula y las animaciones.
-   Se conecta con index.html mediante la etiqueta <link> del <head>.
-   ===================================================================== */
+/**
+ * estilos.css
+ * Estilos de Lady Glam (index.html y detalle.html).
+ * Mobile-first; breakpoints en 600px y 700px.
+ */
 
-/* =================================================================
-   1. COLORES (sacados del logo)
-   Si cambias un color aquí, cambia en toda la página.
-   ================================================================= */
+/* ---------- Tokens de color (paleta del logo) ---------- */
 :root {
-  --tinta: #3b2a45;      /* color del texto */
-  --morado: #8e5a9b;     /* títulos */
-  --rosa: #c2478b;       /* detalles */
-  --aqua: #9fd0ce;       /* bordes de las cajas */
-  --suave: #fbeef5;      /* fondos rosa muy claro */
+  --tinta: #3b2a45;
+  --morado: #8e5a9b;
+  --rosa: #c2478b;
+  --aqua: #9fd0ce;
+  --suave: #fbeef5;
 }
 
-/* =================================================================
-   2. AJUSTES GENERALES
-   ================================================================= */
-/* Quita los espacios que el navegador pone por defecto */
+/* ---------- Base ---------- */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-  font-family: system-ui, Arial, sans-serif;  /* tipo de letra */
+  font-family: system-ui, Arial, sans-serif;
   color: var(--tinta);
-  line-height: 1.5;                           /* espacio entre líneas */
+  line-height: 1.5;
 }
-img { max-width: 100%; display: block; }      /* las fotos nunca se salen de la pantalla */
+img { max-width: 100%; display: block; }
 
-/* Cada sección tiene el mismo espacio y ancho máximo */
 section { padding: 48px 20px; max-width: 1000px; margin: 0 auto; }
 h2 { font-size: 1.6rem; margin-bottom: 20px; color: var(--morado); }
 
-/* =================================================================
-   3. MENÚ SUPERIOR
-   "sticky" = se queda fijo arriba al bajar la página.
-   ================================================================= */
+/* ---------- Header ---------- */
 header {
   display: flex; justify-content: space-between; align-items: center;
   padding: 10px 20px; background: #fff;
   position: sticky; top: 0; z-index: 10;
   border-bottom: 1px solid var(--suave);
 }
-header img { height: 84px; width: auto; }     /* tamaño del logo */
+header img { height: 84px; width: auto; }
 nav a { margin-left: 12px; text-decoration: none; color: var(--tinta); font-size: .9rem; }
 
-/* =====================================================================
-   4. PORTADA = TIRA DE PELÍCULA con tus fotos (sin fondo lila)
-   Las fotos ocupan toda la portada y pasan solas; el título va encima.
-   ===================================================================== */
+/* ---------- Hero: tira de película ---------- */
 .portada { position: relative; background: #1d1226; overflow: hidden; }
 
-/* Franja de película: fotos grandes con "agujeritos" arriba y abajo */
 .pelicula { position: relative; overflow: hidden; padding: 28px 0; }
 .pelicula::before, .pelicula::after {
   content: ""; position: absolute; left: 0; right: 0; height: 9px; z-index: 1;
@@ -62,14 +48,13 @@ nav a { margin-left: 12px; text-decoration: none; color: var(--tinta); font-size
 .pelicula::before { top: 9px; }
 .pelicula::after  { bottom: 9px; }
 
-/* La tira se desplaza sin parar hacia la izquierda (main.js calcula --ancho y --dur) */
+/* --ancho y --dur los define main.js según la cantidad de productos */
 .tira { display: flex; width: max-content; animation: desplazar var(--dur, 40s) linear infinite; }
 .tira img { height: 380px; width: 380px; object-fit: cover; margin-right: 16px;
             border-radius: 6px; background: #3a2748; }
 @keyframes desplazar { to { transform: translateX(calc(-1 * var(--ancho, 50%))); } }
-.pelicula:hover .tira { animation-play-state: paused; }   /* se detiene al pasar el mouse */
+.pelicula:hover .tira { animation-play-state: paused; }
 
-/* Título encima de las fotos, con una sombra oscura abajo para que se lea */
 .portada .texto {
   position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; color: #fff;
   padding: 70px max(20px, calc((100vw - 1000px) / 2)) 34px;
@@ -79,105 +64,57 @@ nav a { margin-left: 12px; text-decoration: none; color: var(--tinta); font-size
 .portada h1 { font-size: 2.3rem; line-height: 1.15; }
 .portada p  { margin-top: 10px; max-width: 480px; }
 
-/* El texto aparece suavemente al abrir la página */
 @keyframes aparecer {
   from { opacity: 0; transform: translateY(20px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
-@media (max-width: 600px) {
-  .tira img { height: 270px; width: 270px; }
-}
-
-/* =================================================================
-   5. CATEGORÍAS (cuadrícula de fotos)
-   auto-fill = acomoda solas las columnas según el ancho de la pantalla.
-   ================================================================= */
+/* ---------- Catálogo ---------- */
 .categorias { display: grid; gap: 18px; }
 .categoria { border: 2px solid var(--aqua); border-radius: 24px; padding: 18px; }
 .categoria h3 { font-size: 1.15rem; color: var(--morado); }
 .categoria p  { font-size: .9rem; color: #5d5166; margin-top: 2px; }
-.categoria .pronto { margin-top: 12px; padding: 14px; text-align: center;
-                     border: 2px dashed var(--aqua); border-radius: 12px; }
 .fotos { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin-top: 12px; }
-.fotos img { cursor: pointer; transition: transform .2s; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; background: var(--suave); }
+.fotos img { cursor: pointer; transition: transform .2s; width: 100%; aspect-ratio: 1;
+             object-fit: cover; border-radius: 10px; background: var(--suave); }
+.fotos img:hover, .fotos img:focus-visible { transform: scale(1.04); }
 
-/* =================================================================
-   6. NOSOTROS (misión y visión)
-   ================================================================= */
+/* ---------- Nosotros ---------- */
 .nosotros { display: grid; gap: 16px; }
 .caja { border: 2px solid var(--aqua); border-radius: 24px; padding: 20px; background: rgba(255,255,255,.7); }
 .caja h3 { color: var(--morado); margin-bottom: 8px; }
 
-/* =================================================================
-   7. CONTACTO Y PIE DE PÁGINA
-   ================================================================= */
+/* ---------- Contacto y footer ---------- */
 .contacto p { margin-bottom: 8px; }
 .contacto a { color: var(--morado); }
 footer { text-align: center; padding: 20px; font-size: .85rem; color: #666; }
 
-/* =================================================================
-   8. FLORECITAS ANIMADAS
-   - .flores  = capa transparente que cubre toda la pantalla.
-   - .flor    = cada florecita (la crea el JavaScript de abajo).
-   - Cada flor sube lentamente, se balancea y gira sobre sí misma.
-   - pointer-events:none = no estorban al tocar botones o enlaces.
-   ================================================================= */
+/* ---------- Capa de partículas (no intercepta clics) ---------- */
 .flores {
-  position: fixed; inset: 0;                  /* cubre toda la pantalla */
+  position: fixed; inset: 0;
   overflow: hidden; pointer-events: none;
-  z-index: 5;                                 /* debajo del menú (que tiene 10) */
+  z-index: 5;
 }
+
+/* Flores: ascienden con vaivén y rotación */
 .flor {
-  position: absolute; bottom: -60px;          /* nace debajo de la pantalla */
-  left: var(--x);                             /* posición horizontal (la da el JS) */
-  width: var(--size); height: var(--size);    /* tamaño (lo da el JS) */
+  position: absolute; bottom: -60px; left: var(--x);
+  width: var(--size); height: var(--size);
   opacity: 0;
   animation: subir var(--dur) linear var(--delay) infinite;
 }
-.flor svg { display: block; width: 100%; height: 100%;
-            animation: girar var(--giro) linear infinite; }
+.flor svg { display: block; width: 100%; height: 100%; animation: girar var(--giro) linear infinite; }
 
-/* Sube de abajo hacia arriba, con un vaivén a la mitad del camino */
 @keyframes subir {
   0%   { transform: translate(0, 0); opacity: 0; }
-  10%  { opacity: .75; }                                   /* aparece suave */
-  50%  { transform: translate(var(--vaiven), -55vh); }     /* se mueve a un lado */
+  10%  { opacity: .75; }
+  50%  { transform: translate(var(--vaiven), -55vh); }
   90%  { opacity: .75; }
-  100% { transform: translate(0, -115vh); opacity: 0; }    /* sale por arriba y desaparece */
+  100% { transform: translate(0, -115vh); opacity: 0; }
 }
-/* Gira una vuelta completa */
 @keyframes girar { to { transform: rotate(360deg); } }
 
-/* Si la persona tiene activada la opción "reducir movimiento"
-   en su celular, no se muestran las animaciones. */
-@media (max-width: 600px) {
-  /* En celular: logo arriba, menú debajo, y el menú ya no queda fijo (ocupa mucho) */
-  header { flex-direction: column; gap: 6px; position: static; }
-  header img { height: 96px; }
-  nav a { margin: 0 8px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tira { animation: none; }
-  .pelicula { overflow-x: auto; }
-  .flores { display: none; }
-  .portada .texto { animation: none; }
-}
-
-/* =================================================================
-   9. PANTALLAS GRANDES (computadora): 2 columnas y título más grande
-   ================================================================= */
-@media (min-width: 700px) {
-  .nosotros { grid-template-columns: 1fr 1fr; }
-  .portada h1 { font-size: 3rem; }
-}
-
-/* =====================================================================
-   10. PÁGINA DE DETALLE (detalle.html): mariposas y destellos
-   ===================================================================== */
-.fotos img:hover { transform: scale(1.04); }        /* la foto crece un poco: se puede tocar */
-
+/* ---------- Detalle ---------- */
 .pagina-detalle { background: linear-gradient(#fff, var(--suave)); min-height: 100vh; }
 .detalle { max-width: 900px; margin: 0 auto; padding: 28px 20px 60px; }
 .volver { display: inline-block; margin-bottom: 16px; color: var(--morado);
@@ -190,11 +127,8 @@ footer { text-align: center; padding: 20px; font-size: .85rem; color: #666; }
 .detalle h1 { color: var(--morado); font-size: 1.8rem; line-height: 1.2; margin: 4px 0 10px; }
 .detalle .nota { font-size: .85rem; color: #5d5166; margin-top: 16px; }
 .detalle .nota a { color: var(--morado); }
-@media (min-width: 700px) {
-  .detalle-caja { grid-template-columns: 1fr 1fr; align-items: center; }
-}
 
-/* Mariposas: cruzan la pantalla de izquierda a derecha aleteando */
+/* Mariposas: cruzan la vista aleteando */
 .mariposa { position: absolute; left: -90px; top: var(--y); width: var(--size);
             opacity: 0; animation: volar var(--dur) linear var(--delay) infinite; }
 .mariposa svg { display: block; width: 100%; animation: aleteo .45s ease-in-out infinite alternate; }
@@ -205,14 +139,35 @@ footer { text-align: center; padding: 20px; font-size: .85rem; color: #666; }
   92%  { opacity: .95; }
   100% { transform: translate(calc(100vw + 180px), 0) rotate(-8deg); opacity: 0; }
 }
-/* Las alas se cierran y se abren (se angosta y se ensancha) */
 @keyframes aleteo { from { transform: scaleX(1); } to { transform: scaleX(.7); } }
 
-/* Destellos: estrellitas que aparecen, giran y desaparecen */
+/* Destellos: escalan y rotan en bucle */
 .destello { position: absolute; left: var(--x); top: var(--y); width: var(--size);
             animation: brillar var(--dur) ease-in-out var(--delay) infinite; }
 .destello svg { display: block; width: 100%; }
 @keyframes brillar {
   0%, 100% { transform: scale(0) rotate(0deg); opacity: 0; }
   50%      { transform: scale(1) rotate(90deg); opacity: 1; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 600px) {
+  header { flex-direction: column; gap: 6px; position: static; }
+  header img { height: 96px; }
+  nav a { margin: 0 8px; }
+  .tira img { height: 270px; width: 270px; }
+}
+
+@media (min-width: 700px) {
+  .nosotros { grid-template-columns: 1fr 1fr; }
+  .portada h1 { font-size: 3rem; }
+  .detalle-caja { grid-template-columns: 1fr 1fr; align-items: center; }
+}
+
+/* ---------- Accesibilidad: movimiento reducido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .tira { animation: none; }
+  .pelicula { overflow-x: auto; }
+  .flores { display: none; }
+  .portada .texto { animation: none; }
 }
