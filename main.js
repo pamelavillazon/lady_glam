@@ -110,7 +110,7 @@ if (capa && esDetalle) {
     zap.className = 'mariposa';
     zap.innerHTML = dibujarMariposa(ALAS[z % ALAS.length]);
     zap.style.setProperty('--y',     azar(5, 85) + '%');        // altura por donde vuela
-    zap.style.setProperty('--size',  azar(26, 50) + 'px');      // tamaño
+    zap.style.setProperty('--size',  azar(48, 80) + 'px');      // tamaño
     zap.style.setProperty('--dur',   azar(9, 16) + 's');        // cuánto tarda en cruzar
     zap.style.setProperty('--delay', azar(-16, 0) + 's');       // desfase al abrir
     zap.style.setProperty('--alto',  azar(-80, 80) + 'px');     // sube o baja a mitad del vuelo

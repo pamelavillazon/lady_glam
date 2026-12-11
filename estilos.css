@@ -197,7 +197,7 @@ footer { text-align: center; padding: 20px; font-size: .85rem; color: #666; }
 /* Mariposas: cruzan la pantalla de izquierda a derecha aleteando */
 .mariposa { position: absolute; left: -90px; top: var(--y); width: var(--size);
             opacity: 0; animation: volar var(--dur) linear var(--delay) infinite; }
-.mariposa svg { display: block; width: 100%; animation: aleteo .28s ease-in-out infinite alternate; }
+.mariposa svg { display: block; width: 100%; animation: aleteo .45s ease-in-out infinite alternate; }
 @keyframes volar {
   0%   { transform: translate(0, 0) rotate(-8deg); opacity: 0; }
   8%   { opacity: .95; }
@@ -206,7 +206,7 @@ footer { text-align: center; padding: 20px; font-size: .85rem; color: #666; }
   100% { transform: translate(calc(100vw + 180px), 0) rotate(-8deg); opacity: 0; }
 }
 /* Las alas se cierran y se abren (se angosta y se ensancha) */
-@keyframes aleteo { from { transform: scaleX(1); } to { transform: scaleX(.35); } }
+@keyframes aleteo { from { transform: scaleX(1); } to { transform: scaleX(.7); } }
 
 /* Destellos: estrellitas que aparecen, giran y desaparecen */
 .destello { position: absolute; left: var(--x); top: var(--y); width: var(--size);
