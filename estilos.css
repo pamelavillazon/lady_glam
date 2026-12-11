@@ -97,6 +97,8 @@ nav a { margin-left: 12px; text-decoration: none; color: var(--tinta); font-size
 .categoria { border: 2px solid var(--aqua); border-radius: 24px; padding: 18px; }
 .categoria h3 { font-size: 1.15rem; color: var(--morado); }
 .categoria p  { font-size: .9rem; color: #5d5166; margin-top: 2px; }
+.categoria .pronto { margin-top: 12px; padding: 14px; text-align: center;
+                     border: 2px dashed var(--aqua); border-radius: 12px; }
 .fotos { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin-top: 12px; }
 .fotos img { cursor: pointer; transition: transform .2s; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; background: var(--suave); }
 
@@ -172,7 +174,7 @@ footer { text-align: center; padding: 20px; font-size: .85rem; color: #666; }
 }
 
 /* =====================================================================
-   10. PÁGINA DE DETALLE (detalle.html) Y SUS ANIMACIONES
+   10. PÁGINA DE DETALLE (detalle.html): mariposas y destellos
    ===================================================================== */
 .fotos img:hover { transform: scale(1.04); }        /* la foto crece un poco: se puede tocar */
 
@@ -192,18 +194,19 @@ footer { text-align: center; padding: 20px; font-size: .85rem; color: #666; }
   .detalle-caja { grid-template-columns: 1fr 1fr; align-items: center; }
 }
 
-/* Zapatitos rosados: cruzan la pantalla de izquierda a derecha balanceándose */
-.zapatito { position: absolute; left: -90px; top: var(--y); width: var(--size);
+/* Mariposas: cruzan la pantalla de izquierda a derecha aleteando */
+.mariposa { position: absolute; left: -90px; top: var(--y); width: var(--size);
             opacity: 0; animation: volar var(--dur) linear var(--delay) infinite; }
-.zapatito svg { display: block; width: 100%; animation: balanceo 1.6s ease-in-out infinite alternate; }
+.mariposa svg { display: block; width: 100%; animation: aleteo .28s ease-in-out infinite alternate; }
 @keyframes volar {
-  0%   { transform: translate(0, 0); opacity: 0; }
-  8%   { opacity: .9; }
-  50%  { transform: translate(55vw, var(--alto)); }
-  92%  { opacity: .9; }
-  100% { transform: translate(calc(100vw + 180px), 0); opacity: 0; }
+  0%   { transform: translate(0, 0) rotate(-8deg); opacity: 0; }
+  8%   { opacity: .95; }
+  50%  { transform: translate(55vw, var(--alto)) rotate(8deg); }
+  92%  { opacity: .95; }
+  100% { transform: translate(calc(100vw + 180px), 0) rotate(-8deg); opacity: 0; }
 }
-@keyframes balanceo { from { transform: rotate(-14deg); } to { transform: rotate(10deg); } }
+/* Las alas se cierran y se abren (se angosta y se ensancha) */
+@keyframes aleteo { from { transform: scaleX(1); } to { transform: scaleX(.35); } }
 
 /* Destellos: estrellitas que aparecen, giran y desaparecen */
 .destello { position: absolute; left: var(--x); top: var(--y); width: var(--size);

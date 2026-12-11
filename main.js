@@ -1,7 +1,7 @@
 /* =====================================================================
    main.js  ->  ANIMACIONES y movimiento de la página de Lady Glam
    - index.html:   florecitas, tira de película y clic en los zapatos.
-   - detalle.html: zapatitos rosados volando con destellos, y los datos
+   - detalle.html: mariposas de colores volando con destellos, y los datos
                    del zapato elegido.
    Se conecta con las dos páginas con <script src="main.js">.
    ===================================================================== */
@@ -80,17 +80,22 @@ document.querySelectorAll('.fotos img').forEach(function (img) {
 });
 
 // ---------------------------------------------------------------------
-// DETALLE (detalle.html): zapatitos rosados volando y destellos
+// DETALLE (detalle.html): mariposas de colores volando y destellos
 // ---------------------------------------------------------------------
-var ROSAS = ['#ff8fc7', '#f06aa8', '#ffb3d9', '#e0218a'];
+// Colores de las mariposas: [alas de arriba, alas de abajo]
+var ALAS = [['#e89bc4', '#f8d4e2'], ['#b39ddb', '#e1d5f5'], ['#7fc8c4', '#c9ecea'],
+            ['#ffc46b', '#ffe6b3'], ['#f06aa8', '#ffc2dd'], ['#81b8f0', '#cfe4fb']];
 var BRILLOS = ['#ffe27a', '#ffd6ec', '#ffffff', '#f8b4d9'];
 
-// Dibuja un zapatito de taco (silueta simple) con un brillito blanco
-function dibujarZapato(color) {
-  return '<svg viewBox="0 0 100 64"><path fill="' + color + '" d="M10 14 C9 30 18 36 30 35 ' +
-    'C46 33 58 40 74 42 C88 44 97 47 95 53 C82 58 56 54 40 49 C30 46 22 44 17 42 ' +
-    'L19 62 L14 62 L12 42 C8 38 7 26 10 14 Z"/>' +
-    '<path fill="#fff" opacity=".6" d="M70 45 C78 46 86 47 90 50 C82 50 76 49 70 45 Z"/></svg>';
+// Dibuja una mariposa: 4 alas, cuerpo y antenas
+function dibujarMariposa(c) {
+  return '<svg viewBox="0 0 100 80">' +
+    '<g fill="' + c[0] + '"><path d="M50 40 C35 5 5 0 8 22 C10 38 30 42 50 40 Z"/>' +
+    '<path d="M50 40 C65 5 95 0 92 22 C90 38 70 42 50 40 Z"/></g>' +
+    '<g fill="' + c[1] + '"><path d="M50 42 C35 48 18 70 30 74 C40 77 48 60 50 42 Z"/>' +
+    '<path d="M50 42 C65 48 82 70 70 74 C60 77 52 60 50 42 Z"/></g>' +
+    '<ellipse cx="50" cy="44" rx="3" ry="15" fill="#5a3a6b"/>' +
+    '<path d="M49 31 C46 22 42 17 39 15 M51 31 C54 22 58 17 61 15" stroke="#5a3a6b" stroke-width="1.6" fill="none"/></svg>';
 }
 // Dibuja un destello: estrella de 4 puntas
 function dibujarDestello(color) {
@@ -99,13 +104,13 @@ function dibujarDestello(color) {
 }
 
 if (capa && esDetalle) {
-  var nZapatos = window.innerWidth < 700 ? 7 : 12;
-  for (var z = 0; z < nZapatos; z++) {
+  var nMariposas = window.innerWidth < 700 ? 8 : 14;
+  for (var z = 0; z < nMariposas; z++) {
     var zap = document.createElement('div');
-    zap.className = 'zapatito';
-    zap.innerHTML = dibujarZapato(ROSAS[z % ROSAS.length]);
+    zap.className = 'mariposa';
+    zap.innerHTML = dibujarMariposa(ALAS[z % ALAS.length]);
     zap.style.setProperty('--y',     azar(5, 85) + '%');        // altura por donde vuela
-    zap.style.setProperty('--size',  azar(34, 64) + 'px');      // tamaño
+    zap.style.setProperty('--size',  azar(26, 50) + 'px');      // tamaño
     zap.style.setProperty('--dur',   azar(9, 16) + 's');        // cuánto tarda en cruzar
     zap.style.setProperty('--delay', azar(-16, 0) + 's');       // desfase al abrir
     zap.style.setProperty('--alto',  azar(-80, 80) + 'px');     // sube o baja a mitad del vuelo
