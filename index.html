@@ -71,7 +71,7 @@
        justo después de  <div class="producto">  -->
   <section id="categorias">
     <h2>Categorías</h2>
-    <!-- Cada categoría muestra sus zapatos. Al hacer clic en una foto se abre su descripción
+    <!-- Cada categoría muestra sus zapatos. Al hacer clic en una foto se abre detalle.html con su descripción
          (el texto va en data-desc="..."; cámbialo cuando quieras). Para agregar un zapato, copia una línea <img>
          dentro de su bloque "fotos". Pendientes de foto (aparecerán cuando las tengas):
          Urbana y Deportiva, Sandalias y Confort. Copia un bloque completo y cambia el nombre. -->
@@ -137,18 +137,6 @@
   </section>
 
   <footer>© 2026 Lady Glam. Todos los derechos reservados.</footer>
-
-  <!-- ================= VENTANA DE DESCRIPCIÓN =================
-       Aparece al hacer clic en una foto de las categorías (la maneja main.js). -->
-  <div class="ventana" id="ventana" hidden>
-    <div class="ventana-caja">
-      <button class="cerrar" id="cerrar" aria-label="Cerrar">&times;</button>
-      <img id="ventana-foto" alt="">
-      <h3 id="ventana-titulo"></h3>
-      <p id="ventana-texto"></p>
-      <p class="nota">Consulta tallas y colores disponibles en nuestra tienda.</p>
-    </div>
-  </div>
 
   <!-- JavaScript: crea las florecitas (código en main.js).
        Va al final para que el HTML ya exista cuando se ejecute. -->

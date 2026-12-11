@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detalle | Lady Glam</title>
+  <!-- Mismo diseño que index.html -->
+  <link rel="stylesheet" href="estilos.css">
+</head>
+
+<!-- La clase "pagina-detalle" le avisa a main.js que aquí van zapatitos y destellos -->
+<body class="pagina-detalle">
+
+  <!-- Capa de la animación (zapatitos rosados volando y destellos) -->
+  <div class="flores" id="flores" aria-hidden="true"></div>
+
+  <!-- ================= MENÚ (igual que en index.html) ================= -->
+  <header>
+    <!-- El logo está en su propio archivo: logo.png -->
+    <img src="logo.png" alt="Lady Glam, el glamour en ti">
+    <nav>
+      <!-- Cada enlace lleva a la sección con ese id (#inicio, #productos...) -->
+      <a href="index.html#inicio">Inicio</a>
+      <a href="index.html#categorias">Categorías</a>
+      <a href="index.html#nosotros">Nosotros</a>
+      <a href="index.html#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <!-- ================= DETALLE DEL ZAPATO =================
+       main.js llena la foto, la categoría, el nombre y la descripción
+       con los datos del zapato que se eligió en index.html. -->
+  <main class="detalle">
+    <a class="volver" href="index.html#categorias">&larr; Volver a las categorías</a>
+    <div class="detalle-caja">
+      <img id="detalle-foto" src="" alt="">
+      <div>
+        <p class="detalle-categoria" id="detalle-categoria"></p>
+        <h1 id="detalle-nombre"></h1>
+        <p id="detalle-texto"></p>
+        <p class="nota">Consulta tallas y colores en nuestra tienda: La Paz, Av. Tumusla 524,
+          "La Gran Feria del Calzado", Stand N° 10. Teléfono: <a href="tel:+59177594342">(+591) 77594342</a></p>
+      </div>
+    </div>
+  </main>
+
+  <footer>© 2026 Lady Glam. Todos los derechos reservados.</footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

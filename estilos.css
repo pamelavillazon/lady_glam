@@ -172,18 +172,44 @@ footer { text-align: center; padding: 20px; font-size: .85rem; color: #666; }
 }
 
 /* =====================================================================
-   10. VENTANA DE DESCRIPCIÓN (al hacer clic en una foto de categoría)
+   10. PÁGINA DE DETALLE (detalle.html) Y SUS ANIMACIONES
    ===================================================================== */
-.fotos img:hover { transform: scale(1.04); }        /* la foto crece un poco al pasar el mouse */
-.ventana { position: fixed; inset: 0; z-index: 30; padding: 20px;
-           background: rgba(29, 18, 38, .75);        /* fondo oscuro detrás */
-           display: flex; align-items: center; justify-content: center; }
-.ventana[hidden] { display: none; }
-.ventana-caja { position: relative; background: #fff; border-radius: 20px; padding: 20px;
-                width: 100%; max-width: 440px; max-height: 90vh; overflow: auto; }
-.ventana-caja img { width: 100%; border-radius: 12px; }
-.ventana-caja h3 { color: var(--morado); margin-top: 12px; }
-.ventana-caja p { margin-top: 6px; }
-.ventana-caja .nota { font-size: .85rem; color: #5d5166; }
-.cerrar { position: absolute; top: 6px; right: 12px; background: none; border: 0;
-          font-size: 2rem; line-height: 1; cursor: pointer; color: var(--tinta); }
+.fotos img:hover { transform: scale(1.04); }        /* la foto crece un poco: se puede tocar */
+
+.pagina-detalle { background: linear-gradient(#fff, var(--suave)); min-height: 100vh; }
+.detalle { max-width: 900px; margin: 0 auto; padding: 28px 20px 60px; }
+.volver { display: inline-block; margin-bottom: 16px; color: var(--morado);
+          text-decoration: none; font-weight: 600; }
+.detalle-caja { display: grid; gap: 24px; background: #fff; padding: 20px;
+                border: 2px solid var(--aqua); border-radius: 24px; }
+.detalle-caja img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; }
+.detalle-categoria { color: var(--rosa); font-weight: 600; font-size: .85rem;
+                     text-transform: uppercase; letter-spacing: .05em; }
+.detalle h1 { color: var(--morado); font-size: 1.8rem; line-height: 1.2; margin: 4px 0 10px; }
+.detalle .nota { font-size: .85rem; color: #5d5166; margin-top: 16px; }
+.detalle .nota a { color: var(--morado); }
+@media (min-width: 700px) {
+  .detalle-caja { grid-template-columns: 1fr 1fr; align-items: center; }
+}
+
+/* Zapatitos rosados: cruzan la pantalla de izquierda a derecha balanceándose */
+.zapatito { position: absolute; left: -90px; top: var(--y); width: var(--size);
+            opacity: 0; animation: volar var(--dur) linear var(--delay) infinite; }
+.zapatito svg { display: block; width: 100%; animation: balanceo 1.6s ease-in-out infinite alternate; }
+@keyframes volar {
+  0%   { transform: translate(0, 0); opacity: 0; }
+  8%   { opacity: .9; }
+  50%  { transform: translate(55vw, var(--alto)); }
+  92%  { opacity: .9; }
+  100% { transform: translate(calc(100vw + 180px), 0); opacity: 0; }
+}
+@keyframes balanceo { from { transform: rotate(-14deg); } to { transform: rotate(10deg); } }
+
+/* Destellos: estrellitas que aparecen, giran y desaparecen */
+.destello { position: absolute; left: var(--x); top: var(--y); width: var(--size);
+            animation: brillar var(--dur) ease-in-out var(--delay) infinite; }
+.destello svg { display: block; width: 100%; }
+@keyframes brillar {
+  0%, 100% { transform: scale(0) rotate(0deg); opacity: 0; }
+  50%      { transform: scale(1) rotate(90deg); opacity: 1; }
+}
