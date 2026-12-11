@@ -57,3 +57,27 @@ if (tira) {
   tira.style.setProperty('--ancho', ancho + 'px');
   tira.style.setProperty('--dur', (ancho / 120) + 's');    // 120 píxeles por segundo (más número = más rápido)
 }
+
+// ---------------------------------------------------------------------
+// VENTANA DE DESCRIPCIÓN: al hacer clic en una foto de las categorías,
+// muestra la foto grande, su nombre (alt) y su descripción (data-desc).
+// Se cierra con la X, tocando fuera de la caja o con la tecla Esc.
+// ---------------------------------------------------------------------
+var ventana = document.getElementById('ventana');
+
+function abrirVentana(img) {
+  document.getElementById('ventana-foto').src = img.src;
+  document.getElementById('ventana-titulo').textContent = img.alt;
+  document.getElementById('ventana-texto').textContent = img.dataset.desc || '';
+  ventana.hidden = false;
+}
+function cerrarVentana() { ventana.hidden = true; }
+
+document.querySelectorAll('.fotos img').forEach(function (img) {
+  img.tabIndex = 0;                                            // se puede elegir con el teclado
+  img.addEventListener('click', function () { abrirVentana(img); });
+  img.addEventListener('keydown', function (e) { if (e.key === 'Enter') abrirVentana(img); });
+});
+document.getElementById('cerrar').addEventListener('click', cerrarVentana);
+ventana.addEventListener('click', function (e) { if (e.target === ventana) cerrarVentana(); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrarVentana(); });

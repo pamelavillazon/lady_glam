@@ -98,7 +98,7 @@ nav a { margin-left: 12px; text-decoration: none; color: var(--tinta); font-size
 .categoria h3 { font-size: 1.15rem; color: var(--morado); }
 .categoria p  { font-size: .9rem; color: #5d5166; margin-top: 2px; }
 .fotos { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin-top: 12px; }
-.fotos img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; background: var(--suave); }
+.fotos img { cursor: pointer; transition: transform .2s; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; background: var(--suave); }
 
 /* =================================================================
    6. NOSOTROS (misión y visión)
@@ -170,3 +170,20 @@ footer { text-align: center; padding: 20px; font-size: .85rem; color: #666; }
   .nosotros { grid-template-columns: 1fr 1fr; }
   .portada h1 { font-size: 3rem; }
 }
+
+/* =====================================================================
+   10. VENTANA DE DESCRIPCIÓN (al hacer clic en una foto de categoría)
+   ===================================================================== */
+.fotos img:hover { transform: scale(1.04); }        /* la foto crece un poco al pasar el mouse */
+.ventana { position: fixed; inset: 0; z-index: 30; padding: 20px;
+           background: rgba(29, 18, 38, .75);        /* fondo oscuro detrás */
+           display: flex; align-items: center; justify-content: center; }
+.ventana[hidden] { display: none; }
+.ventana-caja { position: relative; background: #fff; border-radius: 20px; padding: 20px;
+                width: 100%; max-width: 440px; max-height: 90vh; overflow: auto; }
+.ventana-caja img { width: 100%; border-radius: 12px; }
+.ventana-caja h3 { color: var(--morado); margin-top: 12px; }
+.ventana-caja p { margin-top: 6px; }
+.ventana-caja .nota { font-size: .85rem; color: #5d5166; }
+.cerrar { position: absolute; top: 6px; right: 12px; background: none; border: 0;
+          font-size: 2rem; line-height: 1; cursor: pointer; color: var(--tinta); }

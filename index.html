@@ -71,7 +71,8 @@
        justo después de  <div class="producto">  -->
   <section id="categorias">
     <h2>Categorías</h2>
-    <!-- Cada categoría muestra sus zapatos. Para agregar un zapato, copia una línea <img>
+    <!-- Cada categoría muestra sus zapatos. Al hacer clic en una foto se abre su descripción
+         (el texto va en data-desc="..."; cámbialo cuando quieras). Para agregar un zapato, copia una línea <img>
          dentro de su bloque "fotos". Pendientes de foto (aparecerán cuando las tengas):
          Urbana y Deportiva, Sandalias y Confort. Copia un bloque completo y cambia el nombre. -->
     <div class="categorias">
@@ -79,27 +80,27 @@
         <h3>Elegante</h3>
         <p>Tacones, stilettos, zapatos de vestir y plataformas.</p>
         <div class="fotos">
-          <img src="elegante2.jpg" alt="Zapato azul marino de taco">
-          <img src="pelicula4.jpg" alt="Zapato beige de taco con encaje floral">
+          <img src="elegante2.jpg" alt="Zapato azul marino de taco" data-desc="Zapato de taco alto azul marino con acabado tipo gamuza, talón de charol y punta fina. Ideal para eventos y oficina.">
+          <img src="pelicula4.jpg" alt="Zapato beige de taco con encaje floral" data-desc="Zapato beige de taco con encaje floral y punta redonda. Delicado y femenino para ocasiones especiales.">
         </div>
       </div>
       <div class="categoria">
         <h3>Casual</h3>
         <p>Ballerinas, mocasines, flats y zapatos de uso diario.</p>
         <div class="fotos">
-          <img src="pelicula2.jpg" alt="Zapato negro con lazo">
-          <img src="pelicula7.jpg" alt="Zapato negro de charol con lazo">
+          <img src="pelicula2.jpg" alt="Zapato negro con lazo" data-desc="Zapato negro plano con correa y lazo, y plantilla a cuadros. Cómodo para el uso diario.">
+          <img src="pelicula7.jpg" alt="Zapato negro de charol con lazo" data-desc="Zapato negro de charol con lazo y suela gruesa dentada. Moderno y con mucho estilo.">
         </div>
       </div>
       <div class="categoria">
         <h3>Botas y Botines</h3>
         <p>Botas largas, botines, borcegos y diseños de temporada.</p>
         <div class="fotos">
-          <img src="pelicula3.jpg" alt="Bota negra alta con taco">
-          <img src="botas3.jpg" alt="Botín burdeos con hebilla">
-          <img src="pelicula6.jpg" alt="Botín negro con hebilla dorada">
-          <img src="botas2.jpg" alt="Botín burdeos brillante">
-          <img src="pelicula1.jpg" alt="Botín blanco con suela rosada">
+          <img src="pelicula3.jpg" alt="Bota negra alta con taco" data-desc="Bota negra de caña alta con taco y detalle de cordones a un costado. Elegante para el invierno.">
+          <img src="botas3.jpg" alt="Botín burdeos con hebilla" data-desc="Botín burdeos con cordones, hebilla dorada y suela gruesa. Resistente y de temporada.">
+          <img src="pelicula6.jpg" alt="Botín negro con hebilla dorada" data-desc="Botín negro al tobillo con hebilla dorada, trenza decorativa y forro de leopardo.">
+          <img src="botas2.jpg" alt="Botín burdeos brillante" data-desc="Botín burdeos de charol brillante, con cordones beige, corazón de brillos y suela gruesa.">
+          <img src="pelicula1.jpg" alt="Botín blanco con suela rosada" data-desc="Botín blanco con brillos, cordones rosados, hebilla lateral y suela gruesa rosada.">
         </div>
       </div>
     </div>
@@ -136,6 +137,18 @@
   </section>
 
   <footer>© 2026 Lady Glam. Todos los derechos reservados.</footer>
+
+  <!-- ================= VENTANA DE DESCRIPCIÓN =================
+       Aparece al hacer clic en una foto de las categorías (la maneja main.js). -->
+  <div class="ventana" id="ventana" hidden>
+    <div class="ventana-caja">
+      <button class="cerrar" id="cerrar" aria-label="Cerrar">&times;</button>
+      <img id="ventana-foto" alt="">
+      <h3 id="ventana-titulo"></h3>
+      <p id="ventana-texto"></p>
+      <p class="nota">Consulta tallas y colores disponibles en nuestra tienda.</p>
+    </div>
+  </div>
 
   <!-- JavaScript: crea las florecitas (código en main.js).
        Va al final para que el HTML ya exista cuando se ejecute. -->
