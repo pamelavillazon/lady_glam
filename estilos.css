@@ -43,48 +43,69 @@ header {
   position: sticky; top: 0; z-index: 10;
   border-bottom: 1px solid var(--suave);
 }
-header img { height: 56px; width: auto; }     /* tamaño del logo */
+header img { height: 84px; width: auto; }     /* tamaño del logo */
 nav a { margin-left: 12px; text-decoration: none; color: var(--tinta); font-size: .9rem; }
 
-/* =================================================================
-   4. PORTADA
-   La foto va en portada.jpg. Si no existe, se ve el color morado.
-   El degradado oscuro encima ayuda a leer el texto blanco.
-   ================================================================= */
-.portada {
-  min-height: 70vh;                           /* 70% de la altura de la pantalla */
-  display: flex; align-items: flex-end;       /* texto abajo */
-  background: linear-gradient(rgba(0,0,0,.15), rgba(59,42,69,.72)),
-              url("portada.jpg") center/cover, var(--morado);
-  color: #fff; padding: 40px 20px;
+/* =====================================================================
+   4. PORTADA = TIRA DE PELÍCULA con tus fotos (sin fondo lila)
+   Las fotos ocupan toda la portada y pasan solas; el título va encima.
+   ===================================================================== */
+.portada { position: relative; background: #1d1226; overflow: hidden; }
+
+/* Franja de película: fotos grandes con "agujeritos" arriba y abajo */
+.pelicula { position: relative; overflow: hidden; padding: 28px 0; }
+.pelicula::before, .pelicula::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 9px; z-index: 1;
+  background: repeating-linear-gradient(90deg, #f3e6f7 0 14px, transparent 14px 30px);
+  opacity: .8;
 }
-.portada div { max-width: 1000px; margin: 0 auto; width: 100%; }
+.pelicula::before { top: 9px; }
+.pelicula::after  { bottom: 9px; }
+
+/* La tira se desplaza sin parar hacia la izquierda (main.js calcula --ancho y --dur) */
+.tira { display: flex; width: max-content; animation: desplazar var(--dur, 40s) linear infinite; }
+.tira img { height: 380px; width: 380px; object-fit: cover; margin-right: 16px;
+            border-radius: 6px; background: #3a2748; }
+@keyframes desplazar { to { transform: translateX(calc(-1 * var(--ancho, 50%))); } }
+.pelicula:hover .tira { animation-play-state: paused; }   /* se detiene al pasar el mouse */
+
+/* Título encima de las fotos, con una sombra oscura abajo para que se lea */
+.portada .texto {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; color: #fff;
+  padding: 70px max(20px, calc((100vw - 1000px) / 2)) 34px;
+  background: linear-gradient(transparent, rgba(29, 18, 38, .88));
+  animation: aparecer 1.4s ease-out both;
+}
 .portada h1 { font-size: 2.3rem; line-height: 1.15; }
-.portada p  { margin-top: 12px; max-width: 480px; }
+.portada p  { margin-top: 10px; max-width: 480px; }
 
-/* El texto de la portada aparece suavemente al abrir la página */
-.portada div { animation: aparecer 1.4s ease-out both; }
+/* El texto aparece suavemente al abrir la página */
 @keyframes aparecer {
-  from { opacity: 0; transform: translateY(20px); }   /* empieza invisible y más abajo */
-  to   { opacity: 1; transform: translateY(0); }      /* termina visible en su lugar */
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+  .tira img { height: 270px; width: 270px; }
 }
 
 /* =================================================================
-   5. PRODUCTOS (cuadrícula de fotos)
+   5. CATEGORÍAS (cuadrícula de fotos)
    auto-fill = acomoda solas las columnas según el ancho de la pantalla.
    ================================================================= */
-.productos { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
-.producto img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; background: var(--suave); }
-.producto h3 { font-size: 1.05rem; margin-top: 8px; }
+.categorias { display: grid; gap: 18px; }
+.categoria { border: 2px solid var(--aqua); border-radius: 24px; padding: 18px; }
+.categoria h3 { font-size: 1.15rem; color: var(--morado); }
+.categoria p  { font-size: .9rem; color: #5d5166; margin-top: 2px; }
+.fotos { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin-top: 12px; }
+.fotos img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; background: var(--suave); }
 
 /* =================================================================
-   6. NOSOTROS (misión, visión y ventajas)
+   6. NOSOTROS (misión y visión)
    ================================================================= */
 .nosotros { display: grid; gap: 16px; }
 .caja { border: 2px solid var(--aqua); border-radius: 24px; padding: 20px; background: rgba(255,255,255,.7); }
 .caja h3 { color: var(--morado); margin-bottom: 8px; }
-.ventajas { list-style: none; display: grid; gap: 10px; margin-top: 24px; }
-.ventajas li { padding: 12px 16px; border-left: 4px solid var(--rosa); background: var(--suave); }
 
 /* =================================================================
    7. CONTACTO Y PIE DE PÁGINA
@@ -128,9 +149,18 @@ footer { text-align: center; padding: 20px; font-size: .85rem; color: #666; }
 
 /* Si la persona tiene activada la opción "reducir movimiento"
    en su celular, no se muestran las animaciones. */
+@media (max-width: 600px) {
+  /* En celular: logo arriba, menú debajo, y el menú ya no queda fijo (ocupa mucho) */
+  header { flex-direction: column; gap: 6px; position: static; }
+  header img { height: 96px; }
+  nav a { margin: 0 8px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .tira { animation: none; }
+  .pelicula { overflow-x: auto; }
   .flores { display: none; }
-  .portada div { animation: none; }
+  .portada .texto { animation: none; }
 }
 
 /* =================================================================
