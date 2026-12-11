@@ -40,3 +40,20 @@ for (var i = 0; i < cantidad; i++) {
 
   capa.appendChild(flor);
 }
+
+// ---------------------------------------------------------------------
+// TIRA DE PELÍCULA: repite el grupo de fotos las veces necesarias para
+// llenar toda la pantalla, y calcula el ancho y la velocidad del giro
+// (el CSS mueve la tira justo un grupo y vuelve a empezar sin saltos).
+// ---------------------------------------------------------------------
+var tira = document.getElementById('tira');
+if (tira) {
+  var foto = tira.children[0];
+  var medida = foto.offsetWidth + parseFloat(getComputedStyle(foto).marginRight);  // foto + espacio
+  var ancho = tira.children.length * medida;               // ancho de un grupo de fotos
+  var grupo = tira.innerHTML;
+  var copias = Math.ceil(window.innerWidth / ancho) + 1;   // cuántas repeticiones hacen falta
+  for (var k = 0; k < copias; k++) { tira.innerHTML += grupo; }
+  tira.style.setProperty('--ancho', ancho + 'px');
+  tira.style.setProperty('--dur', (ancho / 120) + 's');    // 120 píxeles por segundo (más número = más rápido)
+}
